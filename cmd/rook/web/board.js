@@ -443,10 +443,7 @@
       title: "Review PR #" + num,
       worktree: true,
       cwd: (ctx.resolveRepo && ctx.resolveRepo(repo)) || "",
-      prompt: 'Review GitHub pull request #' + num + ' in ' + repo + ': "' + d.title + '".\n' + d.url + '\n\n' +
-        'Check out the PR branch (gh pr checkout ' + num + '), read the diff, and review it for correctness, bugs, security, tests, and style. ' +
-        'Also read the repo\'s contributor/agent docs (CONTRIBUTING.md, CLAUDE.md, AGENTS.md, SKILL.md, README.md, and any other .md guidelines present) and flag anywhere the change does NOT follow those conventions. ' +
-        'Summarize findings with file:line references and concrete suggestions, citing the specific doc a violation breaks. Do not push changes unless asked.',
+      prompt: window.reviewPrompt(num, repo, d.title, d.url),
     });
   }
 

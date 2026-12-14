@@ -87,10 +87,7 @@
     var num = it.number, repo = gh.repo, name, prompt, title;
     if (mode === "review") {
       name = "review-pr-" + num; title = "Review PR #" + num;
-      prompt = 'Review GitHub pull request #' + num + ' in ' + repo + ': "' + it.title + '".\n' + it.url + '\n\n' +
-        'Check out the PR branch (gh pr checkout ' + num + '), read the diff, and review it for correctness, bugs, security, tests, and style. ' +
-        'Also read the repo\'s contributor/agent docs (CONTRIBUTING.md, CLAUDE.md, AGENTS.md, SKILL.md, README.md, and any other .md guidelines present) and flag anywhere the change does NOT follow those conventions — style, structure, testing, commit/PR, or workflow rules. ' +
-        'Summarize findings with file:line references and concrete suggestions, citing the specific doc a violation breaks. Do not push changes unless asked.';
+      prompt = window.reviewPrompt(num, repo, it.title, it.url);
     } else if (kind === "prs") {
       name = "pr-" + num; title = "Work on PR #" + num;
       prompt = 'Continue work on GitHub pull request #' + num + ' in ' + repo + ': "' + it.title + '".\n' + it.url + '\n\n' +

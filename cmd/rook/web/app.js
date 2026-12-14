@@ -374,11 +374,7 @@ function buildWorkPrompt(it, kind, mode) {
   let prompt, name;
   if (mode === "review") {
     name = `review-pr-${num}`;
-    prompt =
-      `Review GitHub pull request #${num} in ${gh.repo}: "${it.title}".\n${it.url}\n\n` +
-      `Check out the PR branch (gh pr checkout ${num}), read the diff, and review it for correctness, ` +
-      `bugs, security, tests, and style. Summarize findings with file:line references and concrete suggestions. ` +
-      `Do not push changes unless asked.`;
+    prompt = window.reviewPrompt(num, gh.repo, it.title, it.url);
   } else if (kind === "prs") {
     name = `pr-${num}`;
     prompt =

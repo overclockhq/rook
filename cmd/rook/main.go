@@ -105,6 +105,7 @@ func main() {
 	app.GET("/vendor/fonts/Geist-Bold.woff2", staticHandler("vendor/fonts/Geist-Bold.woff2", "font/woff2"))
 	app.GET("/vendor/fonts/GeistMono-Regular.woff2", staticHandler("vendor/fonts/GeistMono-Regular.woff2", "font/woff2"))
 	app.GET("/vendor/fonts/GeistMono-Medium.woff2", staticHandler("vendor/fonts/GeistMono-Medium.woff2", "font/woff2"))
+	app.GET("/review-prompt.js", staticHandler("review-prompt.js", "text/javascript; charset=utf-8"))
 	app.GET("/board.js", staticHandler("board.js", "text/javascript; charset=utf-8"))
 	app.GET("/guide.js", staticHandler("guide.js", "text/javascript; charset=utf-8"))
 	app.GET("/board.css", staticHandler("board.css", "text/css; charset=utf-8"))
